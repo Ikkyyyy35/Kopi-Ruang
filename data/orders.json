@@ -1,0 +1,234 @@
+[
+  {
+    "id": "ORD-022",
+    "date": "2026-12-01",
+    "time": "14:07",
+    "customerId": "usr_725f7da2cdea",
+    "customer": "OCANK",
+    "source": "Pelanggan",
+    "note": "susa gula aren ya",
+    "status": "Menunggu",
+    "paymentStatus": "Belum Bayar",
+    "total": 61000,
+    "items": [
+      {
+        "menuId": "mnu_4",
+        "name": "Americano",
+        "price": 20000,
+        "qty": 1
+      },
+      {
+        "menuId": "mnu_1",
+        "name": "Espresso",
+        "price": 18000,
+        "qty": 1
+      },
+      {
+        "menuId": "mnu_5",
+        "name": "Kopi Susu Gula Aren",
+        "price": 23000,
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "ORD-021",
+    "date": "2026-12-01",
+    "time": "14:01",
+    "customerId": "usr_725f7da2cdea",
+    "customer": "OCANK",
+    "source": "Pelanggan",
+    "note": "sesuai dengan espresso ya",
+    "status": "Menunggu",
+    "paymentStatus": "Belum Bayar",
+    "total": 18000,
+    "items": [
+      {
+        "menuId": "mnu_1",
+        "name": "Espresso",
+        "price": 18000,
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "ORD-020",
+    "date": "2026-12-01",
+    "time": "13:55",
+    "customerId": "usr_725f7da2cdea",
+    "customer": "OCANK",
+    "source": "Pelanggan",
+    "note": "di tunggu ya kak",
+    "status": "Selesai",
+    "paymentStatus": "Lunas",
+    "total": 45000,
+    "items": [
+      {
+        "menuId": "mnu_4",
+        "name": "Americano",
+        "price": 20000,
+        "qty": 1
+      },
+      {
+        "menuId": "mnu_2",
+        "name": "Cappucino",
+        "price": 25000,
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "ORD-019",
+    "date": "2026-12-01",
+    "time": "03:49",
+    "customerId": "usr_4233d80faaa6",
+    "customer": "Dina Test",
+    "source": "Pelanggan",
+    "note": "Test order",
+    "status": "Menunggu",
+    "paymentStatus": "Belum Bayar",
+    "total": 18000,
+    "items": [
+      {
+        "menuId": "mnu_1",
+        "name": "Espresso",
+        "price": 18000,
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "ORD-018",
+    "date": "2026-12-01",
+    "time": "03:49",
+    "customerId": "usr_020d181c426f",
+    "customer": "Dina Updated",
+    "source": "Pelanggan",
+    "note": "Test order",
+    "status": "Menunggu",
+    "paymentStatus": "Belum Bayar",
+    "total": 18000,
+    "items": [
+      {
+        "menuId": "mnu_1",
+        "name": "Espresso",
+        "price": 18000,
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "ORD-017",
+    "date": "2026-12-01",
+    "time": "03:40",
+    "customerId": "usr_020d181c426f",
+    "customer": "Dina Test",
+    "source": "Pelanggan",
+    "note": "Test order",
+    "status": "Menunggu",
+    "paymentStatus": "Belum Bayar",
+    "total": 18000,
+    "items": [
+      {
+        "menuId": "mnu_1",
+        "name": "Espresso",
+        "price": 18000,
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "ORD-015",
+    "date": "2026-12-01",
+    "time": "14:42",
+    "customer": "Dina Aulia",
+    "source": "Pelanggan",
+    "note": "Less ice untuk Es Teh",
+    "status": "Diproses",
+    "paymentStatus": "Belum Bayar",
+    "total": 65000,
+    "items": [
+      {
+        "menuId": "mnu_2",
+        "name": "Cappucino",
+        "price": 25000,
+        "qty": 2
+      },
+      {
+        "menuId": "mnu_20",
+        "name": "Roti Bakar",
+        "price": 15000,
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "ORD-016",
+    "date": "2026-12-01",
+    "time": "14:50",
+    "customer": "Rizal Pratama",
+    "source": "Pelanggan",
+    "note": "Meja 4",
+    "status": "Menunggu",
+    "paymentStatus": "Belum Bayar",
+    "total": 51000,
+    "items": [
+      {
+        "menuId": "mnu_5",
+        "name": "Kopi Susu Gula Aren",
+        "price": 23000,
+        "qty": 1
+      },
+      {
+        "menuId": "mnu_16",
+        "name": "Nasi Goreng",
+        "price": 28000,
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "ORD-009",
+    "date": "2026-12-01",
+    "time": "10:16",
+    "customer": "Dina Aulia",
+    "source": "Pelanggan",
+    "note": "",
+    "status": "Selesai",
+    "paymentStatus": "Lunas",
+    "total": 41000,
+    "items": [
+      {
+        "menuId": "mnu_3",
+        "name": "Cafe Latte",
+        "price": 25000,
+        "qty": 1
+      },
+      {
+        "menuId": "mnu_22",
+        "name": "Pisang Goreng",
+        "price": 16000,
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "ORD-004",
+    "date": "2026-12-01",
+    "time": "09:35",
+    "customer": "Dina Aulia",
+    "source": "Pelanggan",
+    "note": "",
+    "status": "Selesai",
+    "paymentStatus": "Lunas",
+    "total": 25000,
+    "items": [
+      {
+        "menuId": "mnu_12",
+        "name": "Matcha Late",
+        "price": 25000,
+        "qty": 1
+      }
+    ]
+  }
+]

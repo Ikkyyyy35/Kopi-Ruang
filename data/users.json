@@ -1,0 +1,38 @@
+[
+  {
+    "id": "usr_d264bca00ae1",
+    "name": "RIFQI",
+    "username": "rifqi",
+    "role": "Admin",
+    "active": true,
+    "passwordHash": "d03f8ca6f54563d18098a1c176e5a866:4e3ed321a988458e9c2b30c2478b3d83e9336e3906666831c43c75ede4830fa171a9d9cd8f3751948dfb810acc5ca6fff48a043e9fae1118ad4519064db2b688",
+    "createdAt": "2026-11-30T19:51:20.616Z"
+  },
+  {
+    "id": "usr_d4cc171b0a91",
+    "name": "ocank",
+    "username": "ocank123",
+    "role": "Pelanggan",
+    "active": true,
+    "passwordHash": "8bae239f76012e8273a1064495e3b7d5:7a3283c82a0e2b338c31286dd7394502bf70b34e92f88c61ac0b94b42e23bfb5d0ae89f2b64b5140fcc62b9a3c26eb4a125e79a972b994269ef1cded971c5cd9",
+    "createdAt": "2026-11-30T20:12:36.785Z"
+  },
+  {
+    "id": "usr_7b4f44d1810b",
+    "name": "ENZEUX",
+    "username": "enzeux",
+    "role": "Pelanggan",
+    "active": true,
+    "passwordHash": "6d7cc084a6d0fa2b174cfa9f482816c8:00e852653cd30a2fdba36c7ef1e09222d8e8424d6d0057c9f2d4277e841b3aab4b3f63ab3b24e41c72ba9f181514e8005c9840d3a6dd5a97f204e7ff48f6d6c9",
+    "createdAt": "2026-12-01T05:56:58.463Z"
+  },
+  {
+    "id": "usr_f3a7ccc355ad",
+    "name": "windah batubara",
+    "username": "windah",
+    "role": "Kasir",
+    "active": true,
+    "passwordHash": "37f77177a2323266ca99d654e40abad1:7e908296a55a9b4fbb95bb0dd7246150c9897ee5fe0e3e88b2a70c660e883cec9b60864937dbaab45aecd537efd96d9fcd03a234cfd6768ef6c1067b8d058f07",
+    "createdAt": "2026-12-01T05:58:10.521Z"
+  }
+]

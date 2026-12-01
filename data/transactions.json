@@ -1,0 +1,165 @@
+[
+  {
+    "id": "TRX-261201-007",
+    "orderId": "ORD-020",
+    "date": "2026-12-01",
+    "time": "13:55",
+    "customer": "OCANK",
+    "cashier": "windah batubara",
+    "total": 45000,
+    "method": "Tunai",
+    "orderStatus": "Selesai",
+    "paymentStatus": "Lunas",
+    "note": "di tunggu ya kak",
+    "items": [
+      {
+        "menuId": "mnu_4",
+        "name": "Americano",
+        "price": 20000,
+        "qty": 1
+      },
+      {
+        "menuId": "mnu_2",
+        "name": "Cappucino",
+        "price": 25000,
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "TRX-261201-006",
+    "orderId": "ORD-014",
+    "date": "2026-12-01",
+    "time": "14:46",
+    "customer": "Dina Aulia",
+    "cashier": "Siti Rahma",
+    "total": 68000,
+    "method": "QRIS",
+    "orderStatus": "Selesai",
+    "paymentStatus": "Lunas",
+    "items": [
+      {
+        "menuId": "mnu_2",
+        "name": "Cappucino",
+        "price": 25000,
+        "qty": 2
+      },
+      {
+        "menuId": "mnu_21",
+        "name": "Kentang Goreng",
+        "price": 18000,
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "TRX-261201-005",
+    "orderId": "ORD-013",
+    "date": "2026-12-01",
+    "time": "14:35",
+    "customer": "Raka Putra",
+    "cashier": "Budi Santoso",
+    "total": 43000,
+    "method": "Tunai",
+    "orderStatus": "Selesai",
+    "paymentStatus": "Lunas",
+    "items": [
+      {
+        "menuId": "mnu_3",
+        "name": "Cafe Latte",
+        "price": 25000,
+        "qty": 1
+      },
+      {
+        "menuId": "mnu_21",
+        "name": "Kentang Goreng",
+        "price": 18000,
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "TRX-261201-004",
+    "orderId": "ORD-012",
+    "date": "2026-12-01",
+    "time": "14:24",
+    "customer": "Nabila Sari",
+    "cashier": "Siti Rahma",
+    "total": 75000,
+    "method": "Transfer Bank",
+    "orderStatus": "Selesai",
+    "paymentStatus": "Lunas",
+    "items": [
+      {
+        "menuId": "mnu_19",
+        "name": "Spaghetti Bolognese",
+        "price": 35000,
+        "qty": 1
+      },
+      {
+        "menuId": "mnu_12",
+        "name": "Matcha Late",
+        "price": 25000,
+        "qty": 1
+      },
+      {
+        "menuId": "mnu_20",
+        "name": "Roti Bakar",
+        "price": 15000,
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "TRX-261201-003",
+    "orderId": "ORD-011",
+    "date": "2026-12-01",
+    "time": "14:13",
+    "customer": "Fajar Ramadhan",
+    "cashier": "Budi Santoso",
+    "total": 33000,
+    "method": "QRIS",
+    "orderStatus": "Diproses",
+    "paymentStatus": "Belum Bayar",
+    "items": [
+      {
+        "menuId": "mnu_10",
+        "name": "Es Teh",
+        "price": 8000,
+        "qty": 1
+      },
+      {
+        "menuId": "mnu_17",
+        "name": "Mie Goreng",
+        "price": 25000,
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "TRX-261201-002",
+    "orderId": "ORD-010",
+    "date": "2026-12-01",
+    "time": "13:52",
+    "customer": "Maya Putri",
+    "cashier": "Siti Rahma",
+    "total": 52000,
+    "method": "Tunai",
+    "orderStatus": "Selesai",
+    "paymentStatus": "Lunas",
+    "items": [
+      {
+        "menuId": "mnu_4",
+        "name": "Americano",
+        "price": 20000,
+        "qty": 1
+      },
+      {
+        "menuId": "mnu_18",
+        "name": "Chicken Rice Bowl",
+        "price": 32000,
+        "qty": 1
+      }
+    ]
+  }
+]

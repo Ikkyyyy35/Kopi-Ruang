@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" width="240" height="200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5ece2"/>
+      <stop offset="100%" stop-color="#e8d8c6"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(43,26,17,0.22)"/>
+      <stop offset="100%" stop-color="rgba(43,26,17,0)"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="200" fill="url(#bg)"/>
+  <circle cx="195" cy="35" r="46" fill="rgba(255,255,255,0.24)"/>
+  <circle cx="38" cy="170" r="36" fill="rgba(255,255,255,0.18)"/>
+  <ellipse cx="120" cy="166" rx="64" ry="12" fill="url(#shadow)"/>
+  
+    <path d="M64 102h112c-4 38-24 56-56 56s-52-18-56-56z" fill="#3f2b20"/>
+    <ellipse cx="120" cy="102" rx="56" ry="16" fill="#f7f4ef" stroke="#3f2b20" stroke-width="3"/>
+    <ellipse cx="104" cy="100" rx="26" ry="10" fill="#ffffff"/>
+    <rect x="108" y="88" width="38" height="18" rx="8" fill="#c97a33" transform="rotate(-8 127 97)"/>
+    <path d="M115 88l-2 18M126 87l-2 18M137 86l-2 18" stroke="#944c14" stroke-width="2"/>
+    <circle cx="118" cy="94" r="1.5" fill="#fff7e2"/>
+    <circle cx="130" cy="95" r="1.5" fill="#fff7e2"/>
+    <circle cx="86" cy="102" r="6" fill="#5ea343"/>
+  
+</svg>

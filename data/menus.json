@@ -1,0 +1,218 @@
+[
+  {
+    "id": "mnu_1",
+    "name": "Espresso",
+    "categoryId": "cat_kopi",
+    "price": 18000,
+    "stock": 19,
+    "visual": "espresso",
+    "image": "/images/menu/espresso.svg"
+  },
+  {
+    "id": "mnu_2",
+    "name": "Cappucino",
+    "categoryId": "cat_kopi",
+    "price": 25000,
+    "stock": 17,
+    "visual": "cappucino",
+    "image": "/images/menu/cappucino.svg"
+  },
+  {
+    "id": "mnu_3",
+    "name": "Cafe Latte",
+    "categoryId": "cat_kopi",
+    "price": 25000,
+    "stock": 15,
+    "visual": "cafe-latte",
+    "image": "/images/menu/cafe-latte.svg"
+  },
+  {
+    "id": "mnu_4",
+    "name": "Americano",
+    "categoryId": "cat_kopi",
+    "price": 20000,
+    "stock": 20,
+    "visual": "americano",
+    "image": "/images/menu/americano.svg"
+  },
+  {
+    "id": "mnu_5",
+    "name": "Kopi Susu Gula Aren",
+    "categoryId": "cat_kopi",
+    "price": 23000,
+    "stock": 19,
+    "visual": "kopi-susu-gula-aren",
+    "image": "/images/menu/kopi-susu-gula-aren.svg"
+  },
+  {
+    "id": "mnu_6",
+    "name": "Mocha",
+    "categoryId": "cat_kopi",
+    "price": 27000,
+    "stock": 14,
+    "visual": "mocha",
+    "image": "/images/menu/mocha.svg"
+  },
+  {
+    "id": "mnu_7",
+    "name": "Caramel Macchiato",
+    "categoryId": "cat_kopi",
+    "price": 29000,
+    "stock": 12,
+    "visual": "caramel-macchiato",
+    "image": "/images/menu/caramel-macchiato.svg"
+  },
+  {
+    "id": "mnu_8",
+    "name": "V60",
+    "categoryId": "cat_kopi",
+    "price": 26000,
+    "stock": 16,
+    "visual": "v60",
+    "image": "/images/menu/v60.svg"
+  },
+  {
+    "id": "mnu_9",
+    "name": "Affogato",
+    "categoryId": "cat_kopi",
+    "price": 28000,
+    "stock": 10,
+    "visual": "affogato",
+    "image": "/images/menu/affogato.svg"
+  },
+  {
+    "id": "mnu_10",
+    "name": "Es Teh",
+    "categoryId": "cat_nonkopi",
+    "price": 8000,
+    "stock": 30,
+    "visual": "es-teh",
+    "image": "/images/menu/es-teh.svg"
+  },
+  {
+    "id": "mnu_11",
+    "name": "Chocolate",
+    "categoryId": "cat_nonkopi",
+    "price": 22000,
+    "stock": 16,
+    "visual": "chocolate",
+    "image": "/images/menu/chocolate.svg"
+  },
+  {
+    "id": "mnu_12",
+    "name": "Matcha Late",
+    "categoryId": "cat_nonkopi",
+    "price": 25000,
+    "stock": 14,
+    "visual": "matcha-late",
+    "image": "/images/menu/matcha-late.svg"
+  },
+  {
+    "id": "mnu_13",
+    "name": "Lemon Tea",
+    "categoryId": "cat_nonkopi",
+    "price": 15000,
+    "stock": 20,
+    "visual": "lemon-tea",
+    "image": "/images/menu/lemon-tea.svg"
+  },
+  {
+    "id": "mnu_14",
+    "name": "Red Velvet",
+    "categoryId": "cat_nonkopi",
+    "price": 24000,
+    "stock": 12,
+    "visual": "red-velvet",
+    "image": "/images/menu/red-velvet.svg"
+  },
+  {
+    "id": "mnu_15",
+    "name": "Air Mineral",
+    "categoryId": "cat_nonkopi",
+    "price": 6000,
+    "stock": 40,
+    "visual": "air-mineral",
+    "image": "/images/menu/air-mineral.svg"
+  },
+  {
+    "id": "mnu_16",
+    "name": "Nasi Goreng",
+    "categoryId": "cat_makanan",
+    "price": 28000,
+    "stock": 12,
+    "visual": "nasi-goreng",
+    "image": "/images/menu/nasi-goreng.svg"
+  },
+  {
+    "id": "mnu_17",
+    "name": "Mie Goreng",
+    "categoryId": "cat_makanan",
+    "price": 25000,
+    "stock": 14,
+    "visual": "mie-goreng",
+    "image": "/images/menu/mie-goreng.svg"
+  },
+  {
+    "id": "mnu_18",
+    "name": "Chicken Rice Bowl",
+    "categoryId": "cat_makanan",
+    "price": 32000,
+    "stock": 10,
+    "visual": "chicken-rice-bowl",
+    "image": "/images/menu/chicken-rice-bowl.svg"
+  },
+  {
+    "id": "mnu_19",
+    "name": "Spaghetti Bolognese",
+    "categoryId": "cat_makanan",
+    "price": 35000,
+    "stock": 8,
+    "visual": "spaghetti-bolognese",
+    "image": "/images/menu/spaghetti-bolognese.svg"
+  },
+  {
+    "id": "mnu_20",
+    "name": "Roti Bakar",
+    "categoryId": "cat_camilan",
+    "price": 15000,
+    "stock": 15,
+    "visual": "roti-bakar",
+    "image": "/images/menu/roti-bakar.svg"
+  },
+  {
+    "id": "mnu_21",
+    "name": "Kentang Goreng",
+    "categoryId": "cat_camilan",
+    "price": 18000,
+    "stock": 20,
+    "visual": "kentang-goreng",
+    "image": "/images/menu/kentang-goreng.svg"
+  },
+  {
+    "id": "mnu_22",
+    "name": "Pisang Goreng",
+    "categoryId": "cat_camilan",
+    "price": 16000,
+    "stock": 14,
+    "visual": "pisang-goreng",
+    "image": "/images/menu/pisang-goreng.svg"
+  },
+  {
+    "id": "mnu_23",
+    "name": "Cireng",
+    "categoryId": "cat_camilan",
+    "price": 14000,
+    "stock": 18,
+    "visual": "cireng",
+    "image": "/images/menu/cireng.svg"
+  },
+  {
+    "id": "mnu_24",
+    "name": "Donat Gula",
+    "categoryId": "cat_camilan",
+    "price": 12000,
+    "stock": 22,
+    "visual": "donat-gula",
+    "image": "/images/menu/donat-gula.svg"
+  }
+]

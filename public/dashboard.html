@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kopi Ruang — Beranda Sistem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --espresso-900: #2b1a11;
+      --espresso-700: #593a29;
+      --caramel-400: #d1a172;
+      --cream-50: #f8f6f0;
+      --border: #e6dfd4;
+      --text-dark: #1d1917;
+      --text-muted: #766d66;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background:
+        linear-gradient(180deg, rgba(248, 246, 240, 0.80) 0%, rgba(244, 239, 230, 0.86) 100%),
+        url('/images/cafe-bg.jpg') center / cover fixed no-repeat;
+      color: var(--text-dark);
+    }
+
+    .topbar {
+      background-color: var(--espresso-900);
+      color: #ffffff;
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #d7ab7e 0%, #c18d5b 100%);
+      color: var(--espresso-900);
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-icon svg { width: 18px; height: 18px; }
+
+    .user-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .role-badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background-color: rgba(209, 161, 114, 0.2);
+      color: var(--caramel-400);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .logout-btn {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: transparent;
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .logout-btn:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 48px auto;
+      padding: 0 24px;
+    }
+
+    .welcome-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      box-shadow: 0 8px 24px rgba(43, 26, 17, 0.05);
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #b8885c;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-size: 0.94rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .info-box {
+      background-color: var(--cream-50);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .info-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .info-val {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--espresso-900);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+          <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+        </svg>
+      </div>
+      <span>Kopi Ruang</span>
+    </div>
+    <div class="user-actions">
+      <span id="role-badge" class="role-badge">Memuat...</span>
+      <button type="button" id="logout-btn" class="logout-btn">Keluar</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="welcome-card">
+      <p class="eyebrow">SESI AKTIF</p>
+      <h1 id="welcome-title">Selamat datang di Kopi Ruang</h1>
+      <p>
+        Autentikasi berhasil. Halaman ini adalah titik awal sistem pemesanan kafe Kopi Ruang dan siap dilanjutkan ke fitur menu, kasir, pesanan, dan laporan.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <div class="info-label">Nama Pengguna</div>
+          <div class="info-val" id="user-name">-</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Username</div>
+          <div class="info-val" id="user-username">-</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Peran (Role)</div>
+          <div class="info-val" id="user-role">-</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    fetch('/api/me')
+      .then((res) => {
+        if (!res.ok) throw new Error('Unauthorized');
+        return res.json();
+      })
+      .then((data) => {
+        const user = data.user;
+        document.getElementById('welcome-title').textContent = `Selamat datang, ${user.name}!`;
+        document.getElementById('user-name').textContent = user.name;
+        document.getElementById('user-username').textContent = '@' + user.username;
+        document.getElementById('user-role').textContent = user.role;
+        document.getElementById('role-badge').textContent = user.role;
+      })
+      .catch(() => {
+        window.location.href = '/';
+      });
+
+    document.getElementById('logout-btn').addEventListener('click', async () => {
+      await fetch('/api/logout', { method: 'POST' });
+      window.location.href = '/';
+    });
+  </script>
+</body>
+</html>

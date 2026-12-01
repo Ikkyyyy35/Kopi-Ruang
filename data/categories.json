@@ -1,0 +1,22 @@
+[
+  {
+    "id": "cat_kopi",
+    "name": "Kopi",
+    "description": "Minuman berbahan dasar espresso dan kopi."
+  },
+  {
+    "id": "cat_nonkopi",
+    "name": "Non Kopi",
+    "description": "Minuman tanpa kandungan kopi."
+  },
+  {
+    "id": "cat_makanan",
+    "name": "Makanan",
+    "description": "Menu makanan utama dan berat."
+  },
+  {
+    "id": "cat_camilan",
+    "name": "Cemilan",
+    "description": "Makanan ringan dan pendamping minuman."
+  }
+]
