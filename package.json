@@ -1,23 +1,31 @@
 {
   "name": "kopi-ruang",
   "version": "2.0.0",
-  "description": "Kopi Ruang - Sistem Pemesanan Kafe berbasis Next.js",
+  "description": "Kopi Ruang - Sistem Pemesanan Kafe berbasis Next.js & TypeScript",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [
     "kopi-ruang",
     "cafe",
     "pos",
-    "nextjs"
+    "nextjs",
+    "typescript"
   ],
   "license": "MIT",
   "dependencies": {
     "next": "^16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
   }
 }
