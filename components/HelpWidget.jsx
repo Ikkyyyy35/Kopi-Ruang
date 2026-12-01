@@ -1,0 +1,59 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+
+export default function HelpWidget({ title, items }) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef(null);
+
+  useEffect(() => {
+    function handleOutsideClick(e) {
+      if (open && rootRef.current && !rootRef.current.contains(e.target)) {
+        setOpen(false);
+      }
+    }
+    document.addEventListener('click', handleOutsideClick);
+    return () => document.removeEventListener('click', handleOutsideClick);
+  }, [open]);
+
+  return (
+    <div className="help-widget" ref={rootRef}>
+      {open && (
+        <div className="help-popover" role="dialog" aria-label={title}>
+          <div className="help-popover-header">
+            <strong>{title}</strong>
+            <button
+              type="button"
+              className="help-close"
+              aria-label="Tutup"
+              onClick={() => setOpen(false)}
+            >
+              &times;
+            </button>
+          </div>
+          <ul className="help-list">
+            {items.map((item) => (
+              <li key={item.label}>
+                {item.prefix || ''}
+                <strong>{item.label}</strong>
+                {item.text}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <button
+        type="button"
+        className="help-btn"
+        aria-label="Bantuan"
+        aria-expanded={open}
+        onClick={(e) => {
+          e.stopPropagation();
+          setOpen((prev) => !prev);
+        }}
+      >
+        ?
+      </button>
+    </div>
+  );
+}
