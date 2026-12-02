@@ -1,5 +1,59 @@
 [
   {
+    "id": "TRX-261201-009",
+    "orderId": "ORD-021",
+    "date": "2026-12-01",
+    "time": "14:01",
+    "customer": "OCANK",
+    "cashier": "windah batubara",
+    "total": 18000,
+    "method": "Tunai",
+    "orderStatus": "Selesai",
+    "paymentStatus": "Lunas",
+    "note": "sesuai dengan espresso ya",
+    "items": [
+      {
+        "menuId": "mnu_1",
+        "name": "Espresso",
+        "price": 18000,
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "TRX-261201-008",
+    "orderId": "ORD-022",
+    "date": "2026-12-01",
+    "time": "14:07",
+    "customer": "OCANK",
+    "cashier": "windah batubara",
+    "total": 61000,
+    "method": "Tunai",
+    "orderStatus": "Selesai",
+    "paymentStatus": "Lunas",
+    "note": "susa gula aren ya",
+    "items": [
+      {
+        "menuId": "mnu_4",
+        "name": "Americano",
+        "price": 20000,
+        "qty": 1
+      },
+      {
+        "menuId": "mnu_1",
+        "name": "Espresso",
+        "price": 18000,
+        "qty": 1
+      },
+      {
+        "menuId": "mnu_5",
+        "name": "Kopi Susu Gula Aren",
+        "price": 23000,
+        "qty": 1
+      }
+    ]
+  },
+  {
     "id": "TRX-261201-007",
     "orderId": "ORD-020",
     "date": "2026-12-01",

@@ -2,7 +2,7 @@ export type UserRole = 'Pelanggan' | 'Kasir' | 'Admin';
 
 export type PaymentMethod = 'QRIS' | 'Tunai' | 'Transfer Bank';
 
-export type OrderStatus = 'Menunggu' | 'Diproses' | 'Selesai' | 'Dibatalkan';
+export type OrderStatus = 'Diproses' | 'Selesai' | 'Dibatalkan';
 
 export type PaymentStatus = 'Lunas' | 'Belum Bayar';
 

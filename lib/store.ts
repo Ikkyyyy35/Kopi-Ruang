@@ -229,7 +229,7 @@ export function defaultOrders(): Order[] {
       customer: 'Rizal Pratama',
       source: 'Pelanggan',
       note: 'Meja 4',
-      status: 'Menunggu',
+      status: 'Diproses',
       paymentStatus: 'Belum Bayar',
       total: 51000,
       items: [

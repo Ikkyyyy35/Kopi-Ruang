@@ -5,6 +5,7 @@ import '@/app/styles/auth.css';
 import { BrandCupIcon } from '@/components/Icons';
 import HelpWidget from '@/components/HelpWidget';
 import type { PublicUser, UserRole } from '@/lib/types';
+import { isValidEmail, normalizeEmail } from '@/lib/format';
 
 function getRolePath(role?: UserRole): string {
   if (role === 'Admin') return '/admin';
@@ -36,7 +37,7 @@ export default function AuthClient() {
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [alert, setAlert] = useState<{ type: 'error' | 'success'; message: string } | null>(null);
 
-  const [loginUsername, setLoginUsername] = useState('');
+  const [loginIdentifier, setLoginIdentifier] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
   const [showLoginPw, setShowLoginPw] = useState(false);
   const [loginLoading, setLoginLoading] = useState(false);
@@ -44,6 +45,7 @@ export default function AuthClient() {
   const [regRole, setRegRole] = useState<UserRole>('Pelanggan');
   const [regName, setRegName] = useState('');
   const [regUsername, setRegUsername] = useState('');
+  const [regEmail, setRegEmail] = useState('');
   const [regPassword, setRegPassword] = useState('');
   const [regConfirm, setRegConfirm] = useState('');
   const [showRegPw, setShowRegPw] = useState(false);
@@ -59,9 +61,9 @@ export default function AuthClient() {
     e.preventDefault();
     setAlert(null);
 
-    const username = loginUsername.trim();
-    if (!username || !loginPassword) {
-      setAlert({ type: 'error', message: 'Silakan masukkan username dan password Anda.' });
+    const identifier = normalizeEmail(loginIdentifier);
+    if (!identifier || !loginPassword) {
+      setAlert({ type: 'error', message: 'Silakan masukkan username atau email dan password Anda.' });
       return;
     }
 
@@ -70,7 +72,7 @@ export default function AuthClient() {
       const res = await fetch('/api/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password: loginPassword }),
+        body: JSON.stringify({ identifier, password: loginPassword }),
       });
       const data = (await res.json()) as AuthResponse;
 
@@ -96,6 +98,7 @@ export default function AuthClient() {
 
     const name = regName.trim();
     const username = regUsername.trim().toLowerCase();
+    const email = normalizeEmail(regEmail);
 
     if (name.length < 2) {
       setAlert({ type: 'error', message: 'Nama lengkap minimal 2 karakter.' });
@@ -106,6 +109,14 @@ export default function AuthClient() {
         type: 'error',
         message: 'Username harus 3–24 karakter (huruf kecil, angka, titik, garis bawah, atau strip).',
       });
+      return;
+    }
+    if (!email) {
+      setAlert({ type: 'error', message: 'Email wajib diisi.' });
+      return;
+    }
+    if (!isValidEmail(email)) {
+      setAlert({ type: 'error', message: 'Format email tidak valid.' });
       return;
     }
     if (regPassword.length < 6) {
@@ -126,6 +137,7 @@ export default function AuthClient() {
           role: regRole,
           name,
           username,
+          email,
           password: regPassword,
           confirmPassword: regConfirm,
         }),
@@ -142,10 +154,11 @@ export default function AuthClient() {
       setRegRole('Pelanggan');
       setRegName('');
       setRegUsername('');
+      setRegEmail('');
       setRegPassword('');
       setRegConfirm('');
       switchMode('login', true);
-      setLoginUsername(data.user?.username || username);
+      setLoginIdentifier(data.user?.username || username);
       setLoginPassword('');
       setAlert({ type: 'success', message: data.message || 'Akun berhasil dibuat! Silakan masuk.' });
     } catch {
@@ -242,21 +255,21 @@ export default function AuthClient() {
             <section className="auth-section" role="tabpanel">
               <p className="form-eyebrow">SELAMAT DATANG</p>
               <h2 className="form-title">Masuk ke akun Anda</h2>
-              <p className="form-subtitle">Masukkan username dan password akun yang sudah Anda buat.</p>
+              <p className="form-subtitle">Masukkan username atau email dan password akun yang sudah Anda buat.</p>
 
               <form className="auth-form" onSubmit={handleLoginSubmit} noValidate>
                 <div className="field-group">
-                  <label htmlFor="login-username" className="field-label">Username</label>
+                  <label htmlFor="login-identifier" className="field-label">Username atau Email</label>
                   <div className="input-wrap">
                     <input
                       type="text"
-                      id="login-username"
-                      name="username"
+                      id="login-identifier"
+                      name="identifier"
                       className="field-input"
-                      placeholder="Masukkan username"
+                      placeholder="Masukkan username atau email"
                       autoComplete="username"
-                      value={loginUsername}
-                      onChange={(e) => setLoginUsername(e.target.value)}
+                      value={loginIdentifier}
+                      onChange={(e) => setLoginIdentifier(e.target.value)}
                       required
                     />
                   </div>
@@ -368,6 +381,23 @@ export default function AuthClient() {
                 </div>
 
                 <div className="field-group">
+                  <label htmlFor="reg-email" className="field-label">Email</label>
+                  <div className="input-wrap">
+                    <input
+                      type="email"
+                      id="reg-email"
+                      name="email"
+                      className="field-input"
+                      placeholder="Contoh: rina@email.com"
+                      autoComplete="email"
+                      value={regEmail}
+                      onChange={(e) => setRegEmail(e.target.value)}
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="field-group">
                   <label htmlFor="reg-password" className="field-label">Password</label>
                   <div className="input-wrap input-wrap-password">
                     <input
@@ -439,8 +469,8 @@ export default function AuthClient() {
         <HelpWidget
           title="Panduan Akses"
           items={[
-            { label: 'Buat Akun:', text: ' Pilih peran (Pelanggan, Kasir, atau Admin) sesuai kebutuhan Anda.' },
-            { label: 'Masuk:', text: ' Gunakan username dan password dari akun yang telah dibuat.' },
+            { label: 'Buat Akun:', text: ' Pilih peran dan lengkapi nama, username, email, serta password Anda.' },
+            { label: 'Masuk:', text: ' Gunakan username atau email beserta password dari akun yang telah dibuat.' },
             { label: 'Peran Akun:', text: ' Menentukan tampilan dan hak akses di sistem Kopi Ruang.' },
           ]}
         />

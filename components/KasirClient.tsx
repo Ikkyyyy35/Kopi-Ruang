@@ -203,13 +203,15 @@ export default function KasirClient({ initialUser }: { initialUser: PublicUser }
   }, [transactions]);
 
   const incomingStats = useMemo(() => {
-    const pendingCount = orders.filter((o) => o.status === 'Menunggu').length;
+    const pendingCustomerCount = orders.filter(
+      (o) => o.status === 'Diproses' && o.source === 'Pelanggan'
+    ).length;
     const processingCount = orders.filter((o) => o.status === 'Diproses').length;
     const filtered = orders.filter((o) => !incomingStatusFilter || o.status === incomingStatusFilter);
     return {
-      pendingCount,
+      pendingCustomerCount,
       processingCount,
-      attentionCount: pendingCount + processingCount,
+      attentionCount: processingCount,
       filtered,
     };
   }, [orders, incomingStatusFilter]);
@@ -531,7 +533,7 @@ export default function KasirClient({ initialUser }: { initialUser: PublicUser }
                 <div className="stat-icon stat-icon-amber"><DocumentIcon /></div>
                 <div className="stat-body">
                   <span className="stat-label">Perlu Diproses</span>
-                  <strong className="stat-value">{incomingStats.pendingCount}</strong>
+                  <strong className="stat-value">{incomingStats.pendingCustomerCount}</strong>
                   <span className="stat-note">Pesanan baru dari pelanggan</span>
                 </div>
               </article>
@@ -554,7 +556,6 @@ export default function KasirClient({ initialUser }: { initialUser: PublicUser }
                 onChange={(e) => setIncomingStatusFilter(e.target.value)}
               >
                 <option value="">Semua</option>
-                <option value="Menunggu">Menunggu</option>
                 <option value="Diproses">Diproses</option>
                 <option value="Selesai">Selesai</option>
               </select>
@@ -584,9 +585,7 @@ export default function KasirClient({ initialUser }: { initialUser: PublicUser }
                   <tbody>
                     {incomingStats.filtered.length > 0 ? (
                       incomingStats.filtered.map((o) => {
-                        let pillClass = 'pill-amber';
-                        if (o.status === 'Selesai') pillClass = 'pill-green';
-                        if (o.status === 'Menunggu') pillClass = 'pill-caramel';
+                        const pillClass = o.status === 'Selesai' ? 'pill-green' : 'pill-amber';
                         return (
                           <tr key={o.id}>
                             <td className="cell-strong">{o.id}</td>
@@ -1122,23 +1121,7 @@ export default function KasirClient({ initialUser }: { initialUser: PublicUser }
                 </div>
 
                 <div className="detail-action-row">
-                  {modal.order.status === 'Menunggu' && (
-                    <button
-                      type="button"
-                      className="btn-outline"
-                      disabled={submitting}
-                      onClick={() =>
-                        updateIncomingOrder(
-                          modal.order.id,
-                          { status: 'Diproses' },
-                          `Pesanan ${modal.order.id} sedang diproses.`
-                        )
-                      }
-                    >
-                      Proses Pesanan
-                    </button>
-                  )}
-                  {modal.order.status !== 'Selesai' && (
+                  {modal.order.status !== 'Selesai' ? (
                     <button
                       type="button"
                       className="btn-espresso"
@@ -1152,6 +1135,10 @@ export default function KasirClient({ initialUser }: { initialUser: PublicUser }
                       }
                     >
                       Tandai Selesai &amp; Lunas
+                    </button>
+                  ) : (
+                    <button type="button" className="btn-outline" onClick={() => setModal(null)}>
+                      Tutup
                     </button>
                   )}
                 </div>
@@ -1228,7 +1215,7 @@ export default function KasirClient({ initialUser }: { initialUser: PublicUser }
       <HelpWidget
         title="Bantuan Kasir"
         items={[
-          { label: 'Pesanan Masuk:', text: ' Periksa pesanan pelanggan lalu ubah status menjadi Diproses atau Selesai.' },
+          { label: 'Pesanan Masuk:', text: ' Periksa pesanan pelanggan yang berstatus Diproses lalu tandai selesai & lunas.' },
           { label: 'Pemesanan:', text: ' Pilih menu, masukkan nama pelanggan, lalu klik Proses Pembayaran.' },
           { label: 'Transaksi:', text: ' Lihat detail struk atau lunasi pembayaran yang masih tertunda.' },
         ]}

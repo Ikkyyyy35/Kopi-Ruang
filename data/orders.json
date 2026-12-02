@@ -7,8 +7,8 @@
     "customer": "OCANK",
     "source": "Pelanggan",
     "note": "susa gula aren ya",
-    "status": "Menunggu",
-    "paymentStatus": "Belum Bayar",
+    "status": "Selesai",
+    "paymentStatus": "Lunas",
     "total": 61000,
     "items": [
       {
@@ -29,7 +29,8 @@
         "price": 23000,
         "qty": 1
       }
-    ]
+    ],
+    "method": "Tunai"
   },
   {
     "id": "ORD-021",
@@ -39,8 +40,8 @@
     "customer": "OCANK",
     "source": "Pelanggan",
     "note": "sesuai dengan espresso ya",
-    "status": "Menunggu",
-    "paymentStatus": "Belum Bayar",
+    "status": "Selesai",
+    "paymentStatus": "Lunas",
     "total": 18000,
     "items": [
       {
@@ -49,7 +50,8 @@
         "price": 18000,
         "qty": 1
       }
-    ]
+    ],
+    "method": "Tunai"
   },
   {
     "id": "ORD-020",
@@ -85,7 +87,7 @@
     "customer": "Dina Test",
     "source": "Pelanggan",
     "note": "Test order",
-    "status": "Menunggu",
+    "status": "Diproses",
     "paymentStatus": "Belum Bayar",
     "total": 18000,
     "items": [
@@ -105,7 +107,7 @@
     "customer": "Dina Updated",
     "source": "Pelanggan",
     "note": "Test order",
-    "status": "Menunggu",
+    "status": "Diproses",
     "paymentStatus": "Belum Bayar",
     "total": 18000,
     "items": [
@@ -125,7 +127,7 @@
     "customer": "Dina Test",
     "source": "Pelanggan",
     "note": "Test order",
-    "status": "Menunggu",
+    "status": "Diproses",
     "paymentStatus": "Belum Bayar",
     "total": 18000,
     "items": [
@@ -169,7 +171,7 @@
     "customer": "Rizal Pratama",
     "source": "Pelanggan",
     "note": "Meja 4",
-    "status": "Menunggu",
+    "status": "Diproses",
     "paymentStatus": "Belum Bayar",
     "total": 51000,
     "items": [

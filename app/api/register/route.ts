@@ -7,7 +7,7 @@ import {
   readBodySafe,
   sanitizeUser,
 } from '@/lib/auth';
-import { errorMessage } from '@/lib/format';
+import { errorMessage, isValidEmail, normalizeEmail } from '@/lib/format';
 import type { UserRecord, UserRole } from '@/lib/types';
 
 export async function POST(req: NextRequest) {
@@ -16,6 +16,7 @@ export async function POST(req: NextRequest) {
     const body = await readBodySafe(req);
     const name = String(body.name || '').trim();
     const username = String(body.username || '').trim().toLowerCase();
+    const email = normalizeEmail(body.email);
     const role: UserRole = isAllowedRole(body.role) ? body.role : 'Pelanggan';
     const password = String(body.password || '');
     const confirmPassword = String(body.confirmPassword || '');
@@ -33,6 +34,18 @@ export async function POST(req: NextRequest) {
           message:
             'Username harus 3-24 karakter (huruf kecil, angka, titik, garis bawah, atau strip).',
         },
+        { status: 400 }
+      );
+    }
+    if (!email) {
+      return NextResponse.json(
+        { ok: false, message: 'Email wajib diisi.' },
+        { status: 400 }
+      );
+    }
+    if (!isValidEmail(email)) {
+      return NextResponse.json(
+        { ok: false, message: 'Format email tidak valid.' },
         { status: 400 }
       );
     }
@@ -59,11 +72,21 @@ export async function POST(req: NextRequest) {
         { status: 409 }
       );
     }
+    if (users.some((u) => normalizeEmail(u.email) === email)) {
+      return NextResponse.json(
+        {
+          ok: false,
+          message: 'Email sudah terdaftar. Silakan gunakan email lain.',
+        },
+        { status: 409 }
+      );
+    }
 
     const newUser: UserRecord = {
       id: `usr_${crypto.randomBytes(6).toString('hex')}`,
       name,
       username,
+      email,
       role,
       active: true,
       passwordHash: hashPassword(password),

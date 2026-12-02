@@ -62,7 +62,7 @@ export async function POST(req: NextRequest) {
       source: 'Pelanggan',
       method,
       note,
-      status: 'Menunggu',
+      status: 'Diproses',
       paymentStatus: 'Belum Bayar',
       total,
       items: lineItems,

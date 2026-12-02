@@ -7,28 +7,32 @@ import {
   setSessionCookie,
   verifyPassword,
 } from '@/lib/auth';
-import { errorMessage } from '@/lib/format';
+import { errorMessage, normalizeEmail } from '@/lib/format';
 
 export async function POST(req: NextRequest) {
   try {
     initAllStores();
     const body = await readBodySafe(req);
-    const username = String(body.username || '').trim().toLowerCase();
+    const identifier = normalizeEmail(body.identifier || body.username || body.email);
     const password = String(body.password || '');
 
-    if (!username || !password) {
+    if (!identifier || !password) {
       return NextResponse.json(
-        { ok: false, message: 'Username dan password wajib diisi.' },
+        { ok: false, message: 'Username atau email dan password wajib diisi.' },
         { status: 400 }
       );
     }
 
     const users = readUsers();
-    const user = users.find((u) => u.username.toLowerCase() === username);
+    const user = users.find(
+      (u) =>
+        u.username.toLowerCase() === identifier ||
+        Boolean(u.email && normalizeEmail(u.email) === identifier)
+    );
 
     if (!user || !verifyPassword(password, user.passwordHash)) {
       return NextResponse.json(
-        { ok: false, message: 'Username atau password salah.' },
+        { ok: false, message: 'Username/email atau password salah.' },
         { status: 401 }
       );
     }

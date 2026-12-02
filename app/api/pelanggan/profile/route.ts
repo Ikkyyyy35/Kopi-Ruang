@@ -7,7 +7,7 @@ import {
   sanitizeUser,
   setSessionCookie,
 } from '@/lib/auth';
-import { errorMessage } from '@/lib/format';
+import { errorMessage, isValidEmail, normalizeEmail } from '@/lib/format';
 
 export async function PUT(req: NextRequest) {
   const { session, errorResponse } = await requirePelanggan();
@@ -17,7 +17,7 @@ export async function PUT(req: NextRequest) {
     const body = await readBodySafe(req);
     const name = String(body.name || '').trim();
     const phone = String(body.phone || '').trim();
-    const email = String(body.email || '').trim();
+    const email = normalizeEmail(body.email);
 
     if (name.length < 2) {
       return NextResponse.json(
@@ -25,7 +25,7 @@ export async function PUT(req: NextRequest) {
         { status: 400 }
       );
     }
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (email && !isValidEmail(email)) {
       return NextResponse.json(
         { ok: false, message: 'Format email tidak valid.' },
         { status: 400 }
@@ -38,6 +38,12 @@ export async function PUT(req: NextRequest) {
       return NextResponse.json(
         { ok: false, message: 'Akun tidak ditemukan.' },
         { status: 404 }
+      );
+    }
+    if (email && users.some((u) => u.id !== session.id && normalizeEmail(u.email) === email)) {
+      return NextResponse.json(
+        { ok: false, message: 'Email sudah digunakan oleh akun lain.' },
+        { status: 409 }
       );
     }
 

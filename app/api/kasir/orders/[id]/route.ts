@@ -15,7 +15,7 @@ interface RouteContext {
   params: Promise<{ id: string }>;
 }
 
-const ALLOWED_ORDER_STATUSES: readonly OrderStatus[] = ['Menunggu', 'Diproses', 'Selesai'];
+const ALLOWED_ORDER_STATUSES: readonly OrderStatus[] = ['Diproses', 'Selesai'];
 
 export async function PUT(req: NextRequest, context: RouteContext) {
   const { session, errorResponse } = await requireKasir();
@@ -33,11 +33,12 @@ export async function PUT(req: NextRequest, context: RouteContext) {
       );
     }
 
+    const fallbackStatus: OrderStatus = orders[idx].status === 'Selesai' ? 'Selesai' : 'Diproses';
     const nextStatus: OrderStatus =
       typeof body.status === 'string' &&
       (ALLOWED_ORDER_STATUSES as readonly string[]).includes(body.status)
         ? (body.status as OrderStatus)
-        : orders[idx].status;
+        : fallbackStatus;
     const nextPay: PaymentStatus =
       body.paymentStatus === 'Lunas' || body.paymentStatus === 'Belum Bayar'
         ? body.paymentStatus
